@@ -8,6 +8,7 @@ using pii = pair<int, int>;
 using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vll = vector<ll>;
+vll apahapah(200001,0);
 int sumofdig(int x){
     int s=0;
     while(x>0){
@@ -19,17 +20,15 @@ int sumofdig(int x){
 void solve() {
     int n;
     cin >> n;
-    vll apahapah(200001,0);
-    for (int i=0;i<200001;i++)
-    {
-        apahapah[i]+=apahapah[i-1]+sumofdig(i);
-    }
     cout << apahapah[n] <<'\n';
 }
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(nullptr);
-
+    for (int i=1;i<200001;i++)
+    {
+        apahapah[i]+=apahapah[i-1]+sumofdig(i);
+    }
     int t;
     cin >> t;
     while (t--) solve();
