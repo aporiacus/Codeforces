@@ -9,17 +9,22 @@ using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vll = vector<ll>;
 void solve() {
-    int angrysora;
+    int n;
     string s;
-    cin >> angrysora >> s;
+    cin >> n >> s;
 
-    int redcount=count(s.begin(), s.end(), 'R');
-
-    if (redcount==angrysora){
-        cout << 1 << "\n";
-    } else {
-        cout << angrysora-redcount << "\n";
+    int sorascalculations=0,angrysora=0;
+    for (char c : s) {
+        if (c=='B') {
+            sorascalculations+=1+(angrysora/2);
+            angrysora=0;
+        } else {
+            angrysora++;
+        }
     }
+    sorascalculations+=angrysora/2;
+
+    cout << sorascalculations << "\n";
 }
 int main() {
     ios_base::sync_with_stdio(false);
