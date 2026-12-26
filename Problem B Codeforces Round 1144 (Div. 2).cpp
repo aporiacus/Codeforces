@@ -15,7 +15,7 @@ void solve() {
     string happysora = "Cat";
 
     if (angrysora >= cornysora + 1) {
-        if (sadsora + cornysora < sorawantstoeat + 1 || sorawantstoeat > cornysora || (cornysora == sorawantstoeat && angrysora > sadsora)) {
+        if (sadsora + cornysora < sorawantstoeat + 1 || sorawantstoeat > cornysora || (cornysora == sorawantstoeat && angrysora - cornysora > sadsora)) {
             happysora = "Fish";
         }
     }
