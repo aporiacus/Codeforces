@@ -12,13 +12,13 @@ const ll MOD = 998244353;
 void solve() {
     ll bamboosora, maxsora;
     cin >> bamboosora >> maxsora;
-    vector<ll> sorastalks(bamboosora + 1);
-    for (int cutsora = 1; cutsora <= bamboosora; cutsora++) cin >> sorastalks[cutsora];
+    vector<ll> sorastalks(bamboosora+1);
+    for (int cutsora=1;cutsora<=bamboosora;cutsora++) cin >> sorastalks[cutsora];
 
     ll soranya = 1;
-    for (ll trimsora = 1; trimsora <= bamboosora; trimsora++) {
-        ll soraheights = min(trimsora, maxsora - sorastalks[trimsora] + 1);
-        soranya = (soranya * soraheights) % MOD;
+    for (ll trimsora=1;trimsora<=bamboosora;trimsora++) {
+        ll soraheights=min(trimsora,maxsora-sorastalks[trimsora]+1);
+        soranya=(soranya*soraheights)%MOD;
     }
 
     cout << soranya << "\n";
