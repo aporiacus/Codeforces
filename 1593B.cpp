@@ -9,16 +9,19 @@ using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vll = vector<ll>;
 void solve() {
-    string s;
-    cin >> s;
-    for(int i=s.length()-1;i>=0;i--)
-    {
-        if ((s[i]=='2' && s[i+1]=='5') || (s[i]=='5' && s[i+1]=='0') || (s[i]=='7' && s[i+1]=='5') || (s[i]=='0' && s[i+1]=='0'))
-        {
-            cout << s.length()-i << '\n';
-            return;
+    string happysora;
+    cin >> happysora;
+    int bigsora = happysora.size();
+    int poorsora = bigsora;
+
+    for (int soraissad = 0; soraissad < bigsora; soraissad++) {
+        for (int angrysora = soraissad + 1; angrysora < bigsora; angrysora++) {
+            if ((happysora[soraissad] == '0' && happysora[angrysora] == '0') ||(happysora[soraissad] == '2' && happysora[angrysora] == '5') ||(happysora[soraissad] == '5' && happysora[angrysora] == '0') ||(happysora[soraissad] == '7' && happysora[angrysora] == '5')) {
+                poorsora=min(poorsora,bigsora-soraissad-2);
+            }
         }
     }
+    cout << poorsora << '\n';
 }
 int main() {
     ios_base::sync_with_stdio(false);
