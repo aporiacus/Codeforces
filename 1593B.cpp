@@ -11,7 +11,7 @@ using vll = vector<ll>;
 void solve() {
     string s;
     cin >> s;
-    for(int i=s.length()-1;i>0;i--)
+    for(int i=s.length()-1;i>=0;i--)
     {
         if ((s[i]=='2' && s[i+1]=='5') || (s[i]=='5' && s[i+1]=='0') || (s[i]=='7' && s[i+1]=='5') || (s[i]=='0' && s[i+1]=='0'))
         {
