@@ -20,8 +20,8 @@ void solve() {
         else codd++;
         if (v[i]%2!=i%2) oppneeded++; 
     }
-    if (codd>n/2 || ceven>n/2) cout << -1 << '\n';
-    else cout << oppneeded << '\n';
+    if (codd!=n/2 || ceven!=(n+1)/2) cout << -1 << '\n';
+    else cout << oppneeded/2 << '\n';
 
 }
 int main() {
