@@ -9,19 +9,31 @@ using pll = pair<ll, ll>;
 using vi = vector<int>;
 using vll = vector<ll>;
 void solve() {
-    int n,s=0; cin >> n;
-    vll v(n);
-    for (int i=0;i<n;i++){
-        cin >> v[i];
-        s+=v[i];
-        if (s%10==3)
-        {
-            cout << "YES" << '\n';
-            return;
-        } 
+    int n; 
+    cin >> n;
+    int cnt[10] = {0};
+    vi v;
+    for (int i = 0; i < n; i++) {
+        ll x; 
+        cin >> x;
+        int d = x % 10;
+        if (cnt[d] < 3) {
+            cnt[d]++;
+            v.push_back(d);
+        }
     }
-    cout << "NO" << '\n';
-    
+    int m = v.size();
+    for (int i = 0; i < m; i++) {
+        for (int j = i + 1; j < m; j++) {
+            for (int k = j + 1; k < m; k++) {
+                if ((v[i] + v[j] + v[k]) % 10 == 3) {
+                    cout << "YES\n";
+                    return;
+                }
+            }
+        }
+    }
+    cout << "NO\n";
 }
 int main() {
     ios_base::sync_with_stdio(false);
